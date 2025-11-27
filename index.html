@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase Completa: La Parábola del Sembrador</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="presentation-layer">
+        <div class="slide-deck">
+            <div class="slide-card active" id="p-slide-0">
+                <div class="slide-emoji">🌱</div>
+                <h1>La Parábola del Sembrador</h1>
+                <p>Una historia interactiva sobre cómo escuchamos a Dios.</p>
+            </div>
+            <div class="slide-card" id="p-slide-1">
+                <div class="slide-emoji">👨‍🌾</div>
+                <h2>El Agricultor</h2>
+                <p>Dios siembra su Palabra como una semillita en nuestros corazones.</p>
+                <p><strong>¿Dónde caerá la tuya?</strong></p>
+            </div>
+            <div class="slide-card bg-path" id="p-slide-2">
+                <div class="slide-emoji">🛣️</div>
+                <h2>1. El Camino Duro</h2>
+                <p>El suelo duro hace que la semilla rebote y el enemigo la robe fácilmente.</p>
+                <p><em>(Corazón distraído)</em></p>
+            </div>
+            <div class="slide-card bg-rock" id="p-slide-3">
+                <div class="slide-emoji">🪨</div>
+                <h2>2. Las Piedras</h2>
+                <p>Crece rápido por emoción, pero sin raíz profunda, los problemas la secan.</p>
+                <p><em>(Corazón superficial)</em></p>
+            </div>
+            <div class="slide-card bg-thorn" id="p-slide-4">
+                <div class="slide-emoji">🌵</div>
+                <h2>3. Los Espinos</h2>
+                <p>Intenta crecer, pero las preocupaciones y deseos del mundo la ahogan.</p>
+                <p><em>(Corazón ocupado)</em></p>
+            </div>
+            <div class="slide-card bg-good" id="p-slide-5">
+                <div class="slide-emoji">🌻</div>
+                <h2>4. Buena Tierra</h2>
+                <p>Escucha, entiende y obedece. ¡Echa raíces profundas y da mucho fruto!</p>
+                <p><em>(Corazón dispuesto)</em></p>
+            </div>
+            <div class="slide-card" id="p-slide-6">
+                <div class="slide-emoji">✨</div>
+                <h2>¡Hora de la Verdad!</h2>
+                <p>Vamos a ver estas historias cobrar vida.</p>
+                <button class="magic-btn" onclick="startInteractiveMode()">¡Empezar la Experiencia! 🚀</button>
+            </div>
+        </div>
+
+        <div class="pres-nav">
+            <button class="pres-btn" onclick="changePresSlide(-1)">❮</button>
+            <button class="pres-btn" onclick="changePresSlide(1)">❯</button>
+        </div>
+    </div>
+
+
+    <div id="game-layer">
+        <button class="return-btn" onclick="stopInteractiveMode()">⬅ Teoría</button>
+        
+        <div id="app-container">
+            <div class="progress-bar-container">
+                <div id="game-progress"></div>
+            </div>
+
+            <div class="game-slide active" id="g-slide-0">
+                <h2>El Camino Duro 🛣️</h2>
+                <div class="stage stage-path">
+                    <div class="complex-seed" id="seed-1">
+                        <div class="seed-body"></div>
+                        <div class="seed-tip"></div>
+                    </div>
+                    <div class="complex-bird" id="bird-1">
+                        <div class="bird-body"></div>
+                        <div class="bird-wing wing-back"></div>
+                        <div class="bird-wing wing-front"></div>
+                        <div class="bird-beak"></div>
+                        <div class="bird-eye"></div>
+                    </div>
+                    <div class="ground-path"></div>
+                </div>
+                <button class="action-btn" onclick="playScene1(this)">¡Sembrar!</button>
+                <div class="lesson-msg" id="lesson-1">⚠️ ¡El enemigo se la robó rápido!</div>
+            </div>
+
+            <div class="game-slide" id="g-slide-1">
+                <h2>En las Piedras 🪨</h2>
+                <div class="stage stage-rock">
+                    <div class="complex-sun" id="sun-2">
+                        <div class="sun-core"></div>
+                        <div class="sun-rays"></div>
+                    </div>
+                    
+                    <div class="splitting-seed" id="seed-2">
+                        <div class="seed-half left"></div>
+                        <div class="seed-half right"></div>
+                    </div>
+
+                    <div class="thin-plant" id="plant-2">
+                        <div class="thin-stem"></div>
+                        <div class="thin-leaf leaf-1"></div>
+                        <div class="thin-leaf leaf-2"></div>
+                    </div>
+
+                    <div class="rock-barrier">
+                        <div class="rock-piece r1"></div>
+                        <div class="rock-piece r2"></div>
+                        <div class="rock-piece r3"></div>
+                    </div>
+                    <div class="ground-rock"></div>
+                </div>
+                <button class="action-btn" onclick="playScene2(this)">¡Sembrar!</button>
+                <div class="lesson-msg" id="lesson-2">⚠️ Se secó porque no tenía raíz profunda.</div>
+            </div>
+
+            <div class="game-slide" id="g-slide-2">
+                <h2>Entre Espinos 🌵</h2>
+                <div class="stage stage-thorn">
+                     <div class="splitting-seed" id="seed-3">
+                        <div class="seed-half left"></div>
+                        <div class="seed-half right"></div>
+                    </div>
+
+                    <div class="healthy-sprout" id="sprout-3">
+                        <div class="sprout-stem"></div>
+                        <div class="sprout-leaf leaf-left"></div>
+                        <div class="sprout-leaf leaf-right"></div>
+                    </div>
+
+                    <div class="thorns-container" id="thorns-3">
+                        <div class="thorn-vine vine-1"></div>
+                        <div class="thorn-vine vine-2"></div>
+                        <div class="thorn-vine vine-3"></div>
+                         <div class="thorn-vine vine-4"></div>
+                    </div>
+                    <div class="ground-thorn"></div>
+                </div>
+                <button class="action-btn" onclick="playScene3(this)">¡Sembrar!</button>
+                <div class="lesson-msg" id="lesson-3">⚠️ ¡Los afanes de la vida la ahogaron!</div>
+            </div>
+
+            <div class="game-slide" id="g-slide-3">
+                <h2>La Buena Tierra 🌻</h2>
+                <div class="stage stage-good" id="stage-4">
+                     <div class="splitting-seed" id="seed-4">
+                        <div class="seed-half left"></div>
+                        <div class="seed-half right"></div>
+                    </div>
+                    
+                    <div class="deep-roots" id="roots-4">
+                        <div class="main-root"></div>
+                        <div class="sub-root sr1"></div>
+                        <div class="sub-root sr2"></div>
+                         <div class="sub-root sr3"></div>
+                    </div>
+
+                    <div class="robust-tree" id="tree-4">
+                        <div class="tree-trunk"></div>
+                        <div class="tree-crown">
+                            <div class="fruit-spot f1"><div class="flower"></div><div class="fruit-apple"></div></div>
+                            <div class="fruit-spot f2"><div class="flower"></div><div class="fruit-apple"></div></div>
+                            <div class="fruit-spot f3"><div class="flower"></div><div class="fruit-apple"></div></div>
+                            <div class="fruit-spot f4"><div class="flower"></div><div class="fruit-apple"></div></div>
+                            <div class="fruit-spot f5"><div class="flower"></div><div class="fruit-apple"></div></div>
+                             <div class="fruit-spot f6"><div class="flower"></div><div class="fruit-apple"></div></div>
+                        </div>
+                    </div>
+                    <div class="ground-good"></div>
+                </div>
+                <button class="action-btn" onclick="playScene4(this)">¡Sembrar!</button>
+                <div class="lesson-msg success" id="lesson-4">✅ ¡Raíz profunda = Fruto abundante!</div>
+            </div>
+
+             <div class="game-slide" id="g-slide-4">
+                <h1>🎉 ¡Tu Corazón es Buena Tierra!</h1>
+                <div class="stage final-stage">
+                    <div style="font-size:6rem;">💖✨</div>
+                    <p>Sigue escuchando y obedeciendo.</p>
+                </div>
+                <button class="action-btn reset-btn" onclick="resetGame()">↻ Volver a Sembrar</button>
+            </div>
+
+            <div class="game-nav">
+                <button onclick="changeGameSlide(-1)">❮ Anterior</button>
+                <button onclick="changeGameSlide(1)">Siguiente ❯</button>
+            </div>
+        </div>
+
+        <div class="ai-fab" onclick="toggleChat()">🤖</div>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <span>Sembrador IA</span>
+                <span class="close-chat" onclick="toggleChat()">❌</span>
+            </div>
+            <input type="text" id="chat-input" placeholder="¿Qué significa la semilla?">
+            <button class="chat-send-btn" onclick="askTheSower()">Preguntar</button>
+            <div id="chat-response">Hola, soy tu asistente de la parábola.</div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
+        // ¡IMPORTANTE! Reemplaza esto con tu API Key real o usa un método seguro de backend.
+        const apiKey = "TU_API_KEY_AQUI"; 
+
+        window.askTheSower = async function() {
+            const input = document.getElementById('chat-input').value;
+            const respDiv = document.getElementById('chat-response');
+            if(!input || apiKey === "TU_API_KEY_AQUI") {
+                 respDiv.innerHTML = "Por favor ingresa una pregunta y configura tu API Key.";
+                 return;
+            }
+            respDiv.innerHTML = "Pensando... 🌱";
+            respDiv.style.opacity = 0.7;
+            
+            try {
+                const genAI = new GoogleGenerativeAI(apiKey);
+                // Usamos un modelo rápido y eficiente
+                const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+                
+                const prompt = `Eres un maestro de escuela dominical amable y sabio. Explica brevemente a un niño de 6 años sobre la parábola del sembrador basado en esta pregunta: "${input}". Usa lenguaje sencillo, alentador y emojis.`;
+
+                const result = await model.generateContent(prompt);
+                const response = await result.response;
+                respDiv.innerHTML = response.text();
+                respDiv.style.opacity = 1;
+            } catch(e) { 
+                console.error(e);
+                respDiv.innerHTML = "¡Ups! Algo salió mal. Intenta de nuevo. 🤔";
+                 respDiv.style.opacity = 1;
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
